@@ -1,5 +1,24 @@
 
-1. Definición de Estados de la ConversaciónEl estado de la conversación se almacenará temporalmente en Redis (para acceso rápido en memoria) y se persistirá en MySQL para el historial. Cada mensaje entrante se evaluará en función de su estado actual.Estados Principales (Happy Path):NEW: Primera interacción del usuario. El sistema registra el canal y el origen (orgánico/pagado).UNDERSTANDING_NEED: La IA evalúa el texto/audio para detectar la intención principal.SPECIALTY_IDENTIFIED: Se ha mapeado la necesidad a una de las 10 áreas médicas.INFORMATION_PROVIDED: Se le ha dado al paciente una respuesta breve y útil sobre el área.APPOINTMENT_INTEREST: Se ha preguntado al paciente si desea agendar una cita. Esperando confirmación (Sí/No).COLLECTING_DATA: Recopilando información obligatoria (Nombre, Carnet/DNI, etc.) para crear la cita.SELECTING_SCHEDULE: El sistema consulta el Appointment Module y presenta horarios. El usuario elige.APPOINTMENT_CONFIRMATION: El Appointment Module bloquea el horario y confirma.COMPLETED: Cita agendada exitosamente. Flujo terminado.Estados de Excepción y Bloqueo:WAITING_FOR_USER: El bot hizo una pregunta y está esperando la respuesta.HUMAN_HANDOFF: Bloqueo estricto. Se activa por reclamos, situaciones sensibles o consultas clínicas complejas que requieren un profesional. El bot genera un resumen, notifica al personal y deja de responder automáticamente.  ERROR: Falla en un servicio externo. Para que la máquina de estados sea robusta, debemos ser estrictos con el manejo de respuestas en el backend. Si el orquestador consulta la base de datos o la API de agendamiento y el recurso no existe o ya fue ocupado, el sistema debe exigir y capturar un error HTTP real (como un 404 o 409). Evitaremos por completo la mala práctica de que las APIs devuelvan un código 200 con un payload fallido que deje el recurso colgado o la pantalla cargando infinitamente. Ante un error real, la IA transiciona a este estado y avisa amablemente al usuario.ABANDONED: El usuario dejó de responder tras un tiempo límite (ej. 24 horas). Se cierra el ciclo para analítica.
+1. Definición de Estados de la Conversación
+El estado de la conversación se almacenará temporalmente en Redis (para acceso rápido en memoria) y se persistirá en MySQL para el historial.
+Cada mensaje entrante se evaluará en función de su estado actual.Estados Principales (Happy Path):NEW: Primera interacción del usuario.
+El sistema registra el canal y el origen (orgánico/pagado).UNDERSTANDING_NEED: La IA evalúa el texto/audio para detectar la intención principal.
+SPECIALTY_IDENTIFIED: Se ha mapeado la necesidad a una de las 10 áreas médicas.
+INFORMATION_PROVIDED: Se le ha dado al paciente una respuesta breve y útil sobre el área.
+APPOINTMENT_INTEREST: Se ha preguntado al paciente si desea agendar una cita.
+Esperando confirmación (Sí/No).
+COLLECTING_DATA: Recopilando información obligatoria (Nombre, Carnet/DNI, etc.) para crear la cita.
+SELECTING_SCHEDULE: El sistema consulta el Appointment Module y presenta horarios.
+El usuario elige.APPOINTMENT_CONFIRMATION: El Appointment Module bloquea el horario y confirma.
+COMPLETED: Cita agendada exitosamente.
+Flujo terminado.Estados de Excepción y Bloqueo:WAITING_FOR_USER: El bot hizo una pregunta y está esperando la respuesta.
+HUMAN_HANDOFF: Bloqueo estricto. Se activa por reclamos, situaciones sensibles o consultas clínicas complejas que requieren un profesional.
+El bot genera un resumen, notifica al personal y deja de responder automáticamente. 
+ERROR: Falla en un servicio externo.
+Para que la máquina de estados sea robusta, debemos ser estrictos con el manejo de respuestas en el backend.
+Si el orquestador consulta la base de datos o la API de agendamiento y el recurso no existe o ya fue ocupado, el sistema debe exigir y capturar un error HTTP real (como un 404 o 409). 
+Evitaremos por completo la mala práctica de que las APIs devuelvan un código 200 con un payload fallido que deje el recurso colgado o la pantalla cargando infinitamente.
+Ante un error real, la IA transiciona a este estado y avisa amablemente al usuario.ABANDONED: El usuario dejó de responder tras un tiempo límite (ej. 24 horas). Se cierra el ciclo para analítica.
 
 
 2. Diagrama de Transición de Estados (State Machine)
