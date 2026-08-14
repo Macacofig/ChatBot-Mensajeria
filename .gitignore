@@ -1,0 +1,28 @@
+# Entornos virtuales
+venv/
+env/
+.venv/
+
+# Variables de entorno y secretos
+.env
+.env.*
+
+# Python cache y binarios
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.req
+
+# Logs y bases de datos locales
+*.log
+*.sqlite3
+
+# Testing y reportes
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Archivos del Sistema Operativo
+.DS_Store
+Thumbs.db
