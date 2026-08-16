@@ -97,3 +97,39 @@ sequenceDiagram
             O->>DB: Actualiza estado a APPOINTMENT_INTEREST
         end
     end
+
+
+FLUJO PARA TRABAJO
+
+- Crear el entorno virtual
+python -m venv .venv
+- Activarlo
+.venv\Scripts\activate
+- Instalar Dependencias
+pip install -r requirements.txt
+
+-> Asegurarse que python apunte al .venv
+
+Ctrl + shit + p -> Python Select Interpreter
+
+- Levantar Docker
+
+docker compose up -d
+
+- Revision de servicios
+
+* MySQL
+docker exec -it annie-mysql mysql -uannie -pannie_password -e "SELECT VERSION();"
+-> Debe devolver una version
+
+* Redis
+docker exec -it annie-redis redis-cli ping
+-> Debe devolver PONG
+
+* RabbitMQ
+http://localhost:15672
+Usuario: annie
+Contraseña: annie_password
+
+* SQLALchemy
+python test_db.py
