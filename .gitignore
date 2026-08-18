@@ -26,3 +26,6 @@ htmlcov/
 # Archivos del Sistema Operativo
 .DS_Store
 Thumbs.db
+
+#OTROS
+test_gemini.py
