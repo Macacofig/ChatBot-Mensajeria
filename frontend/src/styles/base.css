@@ -1,0 +1,56 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  --navy: #14568d;
+  --navy-dark: #0e3e68;
+  --navy-light: #eaf2fa;
+  --teal: #3ea399;
+  --teal-dark: #2c7e76;
+  --teal-light: #e7f6f3;
+  --sky: #4c8fd1;
+  --sky-light: #ebf3fc;
+  --red: #e63946;
+  --red-light: #fdeaec;
+  --maroon: #8c2233;
+  --amber: #e3a23c;
+  --amber-light: #fdf4e4;
+
+  --ink: #172431;
+  --ink-soft: #3c4a59;
+  --muted: #7a8a9b;
+  --border: #e4eaf1;
+  --paper: #f5f8fb;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Sora", sans-serif;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+}
