@@ -1,18 +1,19 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import { EmptyState, SectionHeader } from './components/DashboardPrimitives'
+import { DoctorsPage } from './pages/DoctorsPage'
+import { TreatmentsPage } from './pages/TreatmentsPage'
 
 type Priority = 'baja' | 'media' | 'alta' | 'critica'
-type DashboardData = { available: boolean; error?: string }
 type NavItem = {
   label: string
   icon: string
-  targetId: string
 }
 
 const navItems: NavItem[] = [
-  { label: 'Dashboard', icon: '🗒️', targetId: 'mensajeria' },
-  { label: 'Tratamientos', icon: '🔎', targetId: 'Citas' },
-  { label: 'Doctores', icon: '🩺', targetId: 'especialidades' },
+  { label: 'Dashboard', icon: '🗒️' },
+  { label: 'Tratamientos', icon: '🔎' },
+  { label: 'Doctores', icon: '🩺' },
 ]
 
 const messageMetrics = [
@@ -41,18 +42,6 @@ const priorityDefinitions: Array<[Priority, string]> = [
   ['critica', 'Posible emergencia, sigue el protocolo institucional'],
 ]
 
-async function loadDashboardData(): Promise<DashboardData> {
-  // El backend actual no expone una ruta de analítica global ni listados globales.
-  return {
-    available: false,
-    error: 'El backend aún no expone un endpoint de analítica.',
-  }
-}
-
-function EmptyState({ message = 'No hay datos disponibles.' }: { message?: string }) {
-  return <span className="data-empty">{message}</span>
-}
-
 function MetricCard({ label }: { label: string }) {
   return (
     <article className="stat-card unavailable-card">
@@ -65,18 +54,6 @@ function MetricCard({ label }: { label: string }) {
         <small>Requiere agregación en backend</small>
       </div>
     </article>
-  )
-}
-
-function SectionHeader({ title, description }: { title: string; description: string }) {
-  return (
-    <div className="panel-header">
-      <div>
-        <h2>{title}</h2>
-        <p className="muted">{description}</p>
-      </div>
-      <span className="source-badge">Fuente no disponible</span>
-    </div>
   )
 }
 
@@ -100,7 +77,6 @@ function Sidebar({ activeNav, onNavigate }: { activeNav: string; onNavigate: (it
           >
             <span className="nav-icon">{item.icon}</span>
             {item.label}
-            {item.label === 'Mensajería' }
           </button>
         ))}
       </nav>
@@ -142,17 +118,6 @@ function Welcome({ today }: { today: string }) {
         <i /> Sin endpoint de analítica
       </span>
     </section>
-  )
-}
-
-function DataWarning({ error }: { error?: string }) {
-  return (
-    <div className="data-warning" role="status">
-      <strong>Datos no disponibles</strong>
-      <span>
-        {error ?? 'No se recibió información del backend.'} Las cifras no se han rellenado con valores simulados.
-      </span>
-    </div>
   )
 }
 
@@ -241,12 +206,7 @@ function ActivitySection({ range, onRangeChange }: { range: string; onRangeChang
 function App() {
   const [activeNav, setActiveNav] = useState('Dashboard')
   const [range, setRange] = useState('Últimos 7 días')
-  const [data, setData] = useState<DashboardData>({ available: false })
   const [showScrollTop, setShowScrollTop] = useState(false)
-
-  useEffect(() => {
-    loadDashboardData().then(setData)
-  }, [])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -261,10 +221,7 @@ function App() {
 
   const navigateToSection = (item: NavItem) => {
     setActiveNav(item.label)
-    document.getElementById(item.targetId)?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
-    })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const today = new Intl.DateTimeFormat('es-CO', {
@@ -280,14 +237,19 @@ function App() {
       <main className="main-content">
         <Topbar activeNav={activeNav} />
         <div className="content-wrap">
-          <div id="resumen">
-            <Welcome today={today} />
-          </div>
-          {!data.available && <DataWarning error={data.error} />}
-          <MetricSection id="mensajeria" title="Mensajería" count={4} metrics={messageMetrics} />
-          <MetricSection id="leads-citas" title="Citas" count={6} metrics={appointmentMetrics} />
-          <CommercialSections />
-          <ActivitySection range={range} onRangeChange={setRange} />
+          {activeNav === 'Dashboard' ? (
+            <>
+              <Welcome today={today} />
+              <MetricSection id="mensajeria" title="Mensajería" count={4} metrics={messageMetrics} />
+              <MetricSection id="leads-citas" title="Citas" count={3} metrics={appointmentMetrics} />
+              <CommercialSections />
+              <ActivitySection range={range} onRangeChange={setRange} />
+            </>
+          ) : activeNav === 'Tratamientos' ? (
+            <TreatmentsPage />
+          ) : (
+            <DoctorsPage />
+          )}
         </div>
         {showScrollTop && (
           <button
@@ -297,10 +259,7 @@ function App() {
             title="Volver al inicio"
             onClick={() => {
               setActiveNav('Dashboard')
-              document.getElementById('mensajeria')?.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start',
-              })
+              window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
           >
             ↑

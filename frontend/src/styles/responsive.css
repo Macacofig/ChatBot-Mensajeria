@@ -79,7 +79,7 @@
 
   .stats-grid {
     grid-template-columns: 1fr;
-    gap: 0.625 rem;
+    gap: 0.625rem;
     margin-top: 1.5rem;
   }
 
