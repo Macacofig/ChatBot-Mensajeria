@@ -1,0 +1,103 @@
+/* ---------- TREATMENTS AND DOCTORS ---------- */
+.catalog-page {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.catalog-page-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.catalog-page-heading h1 {
+  margin: 0 0 0.375rem;
+  color: var(--navy-dark);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+.catalog-section {
+  padding: 1.5rem;
+  background: var(--white);
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.625rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.catalog-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.catalog-note {
+  max-width: 18rem;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.catalog-table-wrap {
+  overflow-x: auto;
+  margin-top: 1.5rem;
+}
+
+.catalog-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.catalog-table th {
+  padding: 0 0.75rem 0.75rem;
+}
+
+.catalog-table td {
+  padding: 0.8125rem 0.75rem;
+  border-top: 0.0625rem solid #f0f2f5;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+}
+
+.catalog-table td:first-child {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.status.disponible,
+.status.no-disponible {
+  display: inline-block;
+}
+
+.status.disponible {
+  color: var(--teal-dark);
+  background: var(--teal-light);
+}
+
+.status.no-disponible {
+  color: var(--red);
+  background: var(--red-light);
+}
+
+@media (max-width: 43.75rem) {
+  .catalog-page-heading {
+    flex-direction: column;
+  }
+
+  .catalog-section {
+    padding: 1rem;
+  }
+
+  .catalog-heading {
+    flex-direction: column;
+  }
+
+  .catalog-note {
+    max-width: none;
+    text-align: left;
+  }
+}
