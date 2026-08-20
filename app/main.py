@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.modules.paciente.router import router as paciente_router
 from app.modules.cliente.router import router as cliente_router
@@ -15,7 +16,15 @@ app = FastAPI(
     title="Annie Atai AI",
 )
 
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 app.include_router(paciente_router)
 app.include_router(cliente_router)
 app.include_router(fuente_router)
