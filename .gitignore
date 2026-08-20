@@ -32,3 +32,4 @@ Thumbs.db
 .idea/
 #OTROS
 test_gemini.py
+node_modules/
