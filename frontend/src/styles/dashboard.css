@@ -115,9 +115,27 @@
 .coverage-row {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   padding: 0.75rem 0;
   border-bottom: 0.0625rem solid var(--border);
   font-size: 0.75rem;
+}
+
+.origin-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.origin-summary .origin-track {
+  width: 5rem;
+}
+
+.origin-summary strong {
+  width: 2.5rem;
+  color: var(--ink);
+  font-size: 0.6875rem;
+  text-align: right;
 }
 
 .priority-row {
@@ -134,6 +152,12 @@
   color: var(--ink-soft);
   font-size: 0.6875rem;
   line-height: 1.35;
+}
+
+.priority-row > strong {
+  color: var(--ink);
+  font-size: 0.75rem;
+  text-align: right;
 }
 
 .priority {
@@ -209,6 +233,61 @@
     transparent 1.9375rem,
     #edf1f5 2rem
   );
+}
+
+.mock-chart {
+  min-height: 10rem;
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  gap: 0.75rem;
+  padding: 1rem 0.5rem 0;
+  border-bottom: 0.0625rem solid var(--border);
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 1.9375rem,
+    #edf1f5 2rem
+  );
+}
+
+.mock-bar-group {
+  display: flex;
+  flex: 1;
+  min-width: 2rem;
+  height: 9rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 0.5rem;
+}
+
+.mock-bars {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 0.1875rem;
+  width: 100%;
+  height: 100%;
+}
+
+.mock-bar {
+  width: 0.75rem;
+  min-height: 0.1875rem;
+  border-radius: 0.25rem 0.25rem 0 0;
+}
+
+.mock-bar.messages {
+  background: var(--navy);
+}
+
+.mock-bar.appointments {
+  background: var(--teal);
+}
+
+.mock-bar-group small {
+  color: var(--muted);
+  font-size: 0.5625rem;
 }
 
 .data-note {

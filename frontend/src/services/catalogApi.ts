@@ -14,10 +14,16 @@ export type Doctor = {
   esta_disponible: boolean
 }
 
-const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
+const API_BASE_URL = (import.meta.env.VITE_API_URL ?? '/api').replace(/\/$/, '')
 
 async function getCollection<T>(resource: string): Promise<T[]> {
-  const response = await fetch(`${API_BASE_URL}/${resource}/`)
+  let response: Response
+
+  try {
+    response = await fetch(`${API_BASE_URL}/${resource}/`)
+  } catch {
+    throw new Error(`No se pudo conectar con el backend en ${API_BASE_URL}.`)
+  }
 
   if (!response.ok) {
     throw new Error(`No se pudo cargar ${resource}. Código ${response.status}.`)

@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import { EmptyState, SectionHeader } from './components/DashboardPrimitives'
+import { SectionHeader } from './components/DashboardPrimitives'
+import {
+  mockActivity,
+  mockAppointmentMetrics,
+  mockMessageMetrics,
+  mockOrigins,
+  mockPriorities,
+  type DashboardMetric,
+} from './mocks/dashboardMock'
 import { DoctorsPage } from './pages/DoctorsPage'
 import { TreatmentsPage } from './pages/TreatmentsPage'
 
@@ -16,25 +24,6 @@ const navItems: NavItem[] = [
   { label: 'Doctores', icon: '🩺' },
 ]
 
-const messageMetrics = [
-  'Mensajes recibidos',
-  'Mensajes pendientes',
-  'Tiempo promedio de primera respuesta'
-]
-
-const appointmentMetrics = [
-  'Citas solicitadas',
-  'Citas confirmadas',
-  'Citas canceladas'
-]
-
-const origins = [
-  'Facebook orgánico',
-  'Meta Ads',
-  'Instagram orgánico/pagado',
-  'WhatsApp directo',
-]
-
 const priorityDefinitions: Array<[Priority, string]> = [
   ['baja', 'Consultas generales o información fácilmente disponible'],
   ['media', 'Usuarios con intención de contratar o agendar'],
@@ -42,16 +31,14 @@ const priorityDefinitions: Array<[Priority, string]> = [
   ['critica', 'Posible emergencia, sigue el protocolo institucional'],
 ]
 
-function MetricCard({ label }: { label: string }) {
+function MetricCard({ metric }: { metric: DashboardMetric }) {
   return (
-    <article className="stat-card unavailable-card">
-      <div className="stat-icon muted-icon">—</div>
+    <article className="stat-card">
+      <div className="stat-icon teal">✓</div>
       <div>
-        <span>{label}</span>
-        <strong>
-          <EmptyState message="No disponible" />
-        </strong>
-        <small>Requiere agregación en backend</small>
+        <span>{metric.label}</span>
+        <strong>{metric.value}</strong>
+        <small>{metric.detail}</small>
       </div>
     </article>
   )
@@ -115,13 +102,13 @@ function Welcome({ today }: { today: string }) {
         <h1>Panel administrativo</h1>
       </div>
       <span className="connection-status">
-        <i /> Sin endpoint de analítica
+        <i /> Datos simulados temporalmente
       </span>
     </section>
   )
 }
 
-function MetricSection({ id, title, count, metrics }: { id: string; title: string; count: number; metrics: string[] }) {
+function MetricSection({ id, title, count, metrics }: { id: string; title: string; count: number; metrics: DashboardMetric[] }) {
   return (
     <section className="dashboard-section" id={id}>
       <div className="section-title">
@@ -129,7 +116,7 @@ function MetricSection({ id, title, count, metrics }: { id: string; title: strin
         <span>{count} indicadores</span>
       </div>
       <div className={title === 'Mensajería' ? 'stats-grid' : 'metric-grid'}>
-        {metrics.map((label) => <MetricCard key={label} label={label} />)}
+        {metrics.map((metric) => <MetricCard key={metric.label} metric={metric} />)}
       </div>
     </section>
   )
@@ -140,10 +127,15 @@ function OriginsSection() {
     <article className="panel">
       <SectionHeader title="Origen de los contactos" description="Canales definidos por el proyecto" />
       <div className="coverage-list">
-        {origins.map((source) => (
-          <div className="coverage-row" key={source}>
-            <span>{source}</span>
-            <EmptyState message="Sin datos" />
+        {mockOrigins.map((source) => (
+          <div className="coverage-row" key={source.name}>
+            <span>{source.name}</span>
+            <div className="origin-summary">
+              <div className="origin-track">
+                <div className="origin-fill" style={{ width: `${source.percentage}%` }} />
+              </div>
+              <strong>{source.percentage}%</strong>
+            </div>
           </div>
         ))}
       </div>
@@ -156,13 +148,13 @@ function PrioritySection() {
     <article className="panel">
       <SectionHeader title="Priorización de oportunidades" description="Cuatro niveles institucionales de prioridad" />
       <div className="priority-list">
-        {priorityDefinitions.map(([level, description]) => (
+        {priorityDefinitions.map(([level, description], index) => (
           <div className="priority-row" key={level}>
             <span className={`priority ${level}`}>
               {level === 'critica' ? 'Crítica' : level[0].toUpperCase() + level.slice(1)}
             </span>
             <p>{description}</p>
-            <EmptyState message="Sin datos" />
+            <strong>{mockPriorities[index].count}</strong>
           </div>
         ))}
       </div>
@@ -183,12 +175,14 @@ function CommercialSections() {
 }
 
 function ActivitySection({ range, onRangeChange }: { range: string; onRangeChange: (value: string) => void }) {
+  const maxMessages = Math.max(...mockActivity.map((item) => item.messages))
+
   return (
     <section className="panel data-panel">
       <div className="panel-header">
         <div>
           <h2>Actividad</h2>
-          <p className="muted">La serie temporal se habilitará al existir un endpoint de analítica.</p>
+          <p className="muted">Datos simulados para maquetación · Últimos 7 días</p>
         </div>
         <select value={range} onChange={(event) => onRangeChange(event.target.value)}>
           <option>Últimos 7 días</option>
@@ -196,8 +190,16 @@ function ActivitySection({ range, onRangeChange }: { range: string; onRangeChang
           <option>Último trimestre</option>
         </select>
       </div>
-      <div className="empty-chart">
-        <EmptyState message="Sin serie temporal disponible" />
+      <div className="mock-chart">
+        {mockActivity.map((item) => (
+          <div className="mock-bar-group" key={item.day}>
+            <div className="mock-bars">
+              <span className="mock-bar messages" style={{ height: `${(item.messages / maxMessages) * 100}%` }} />
+              <span className="mock-bar appointments" style={{ height: `${(item.appointments / maxMessages) * 100}%` }} />
+            </div>
+            <small>{item.day}</small>
+          </div>
+        ))}
       </div>
     </section>
   )
@@ -240,8 +242,8 @@ function App() {
           {activeNav === 'Dashboard' ? (
             <>
               <Welcome today={today} />
-              <MetricSection id="mensajeria" title="Mensajería" count={4} metrics={messageMetrics} />
-              <MetricSection id="leads-citas" title="Citas" count={3} metrics={appointmentMetrics} />
+              <MetricSection id="mensajeria" title="Mensajería" count={mockMessageMetrics.length} metrics={mockMessageMetrics} />
+              <MetricSection id="leads-citas" title="Citas" count={mockAppointmentMetrics.length} metrics={mockAppointmentMetrics} />
               <CommercialSections />
               <ActivitySection range={range} onRangeChange={setRange} />
             </>

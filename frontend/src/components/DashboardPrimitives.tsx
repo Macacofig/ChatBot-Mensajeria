@@ -9,7 +9,6 @@ export function SectionHeader({ title, description }: { title: string; descripti
         <h2>{title}</h2>
         <p className="muted">{description}</p>
       </div>
-      <span className="source-badge">Fuente no disponible</span>
     </div>
   )
 }
